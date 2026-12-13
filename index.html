@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f2f6f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="حفظ قرآن">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>همراه حفظ قرآن</title>
+<style>
+/* فونت وزیرمتن برای نمایش یکسان روی موبایل و لپ‌تاپ */
+body, button, input, textarea, select {
+  font-family: "Vazirmatn", "IRANSans", Tahoma, "Segoe UI", system-ui, sans-serif !important;
+}
+:root{
+  --bg:#f1f6f2;--panel:#fff;--panel-2:#f7fbf8;--text:#1d2c25;--muted:#78897f;
+  --line:#e1eae3;--accent:#4f8468;--accent-2:#7cb392;--accent-soft:#e6f1e9;
+  --gold:#c9a227;--danger:#c05b5b;
+  --shadow-sm:0 2px 10px rgba(29,60,45,.06);
+  --shadow:0 12px 34px rgba(29,60,45,.10);
+  --shadow-lg:0 24px 60px rgba(29,60,45,.18);
+  --r-lg:22px;--r-md:16px;--r-sm:11px;
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%234f8468' stroke-opacity='0.16' stroke-width='1.1'%3E%3Cpath d='M60 6 114 60 60 114 6 60Z'/%3E%3Ccircle cx='60' cy='60' r='26'/%3E%3Ccircle cx='60' cy='60' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+body.dark{
+  --bg:#131c18;--panel:#1d2923;--panel-2:#243129;--text:#e9f2ec;--muted:#98aaa0;
+  --line:#2d3e35;--accent:#82c19a;--accent-2:#5b9b79;--accent-soft:#26372e;
+  --gold:#e2bf6d;--danger:#e08a8a;
+  --shadow-sm:0 2px 10px rgba(0,0,0,.22);
+  --shadow:0 12px 34px rgba(0,0,0,.38);
+  --shadow-lg:0 24px 60px rgba(0,0,0,.55);
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2382c19a' stroke-opacity='0.13' stroke-width='1.1'%3E%3Cpath d='M60 6 114 60 60 114 6 60Z'/%3E%3Ccircle cx='60' cy='60' r='26'/%3E%3Ccircle cx='60' cy='60' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);line-height:1.85;
+  font-family:"Vazirmatn","IRANSans",Tahoma,"Segoe UI",system-ui,sans-serif;
+  transition:background .3s,color .3s;-webkit-tap-highlight-color:transparent;
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+::selection{background:var(--accent);color:#fff}
+*::-webkit-scrollbar{width:9px;height:9px}
+*::-webkit-scrollbar-thumb{background:var(--line);border-radius:20px}
+  header{
+  position:sticky;top:0;z-index:30;padding:16px 5vw 14px;
+  background:color-mix(in srgb,var(--panel) 88%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.top{max-width:1140px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:48px;height:48px;border-radius:16px;flex-shrink:0;
+  background:linear-gradient(140deg,var(--accent-soft),var(--panel));
+  border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);
+  box-shadow:var(--shadow-sm);
+}
+.logo svg{width:26px;height:26px}
+.brand h1{font-size:19px;margin:0;letter-spacing:-.2px}
+.brand p{margin:0;color:var(--muted);font-size:11.5px;line-height:1.6}
+.head-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--text);border:1px solid var(--line);
+  transition:transform .18s,box-shadow .18s;
+}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.icon-btn:active{transform:scale(.94)}
+.pill-btn{
+  background:var(--accent-soft);color:var(--text);border:1px solid var(--line);
+  border-radius:13px;padding:9px 14px;font-size:12.5px;
+  transition:transform .18s,box-shadow .18s;white-space:nowrap;
+}
+.pill-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+main{max-width:1140px;margin:24px auto;padding:0 18px 70px}
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--accent-soft) 0%,var(--panel) 58%);
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:24px 26px;box-shadow:var(--shadow);margin-bottom:20px;
+}
+.hero::before{content:'';position:absolute;inset:-40px;background-image:var(--pattern);opacity:.85;pointer-events:none}
+.hero::after{
+  content:'';position:absolute;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent-2),transparent 68%);
+  opacity:.16;top:-130px;left:-60px;filter:blur(12px);pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero h2{margin:0 0 2px;font-size:21px;letter-spacing:-.3px}
+.hero p{margin:0;color:var(--muted);font-size:12.5px}
+.ring-wrap{position:relative;width:96px;height:96px;flex-shrink:0}
+.ring{width:96px;height:96px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:url(#ringGrad);stroke-dasharray:263.9;stroke-dashoffset:263.9;transition:stroke-dashoffset .9s cubic-bezier(.22,.9,.3,1)}
+.ring-txt{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:700;color:var(--accent);letter-spacing:-.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:20px}
+.stat{
+  background:color-mix(in srgb,var(--panel) 78%,transparent);
+  backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:12px 14px;transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.stat b{font-size:23px;color:var(--accent);display:block;line-height:1.3;letter-spacing:-.5px}
+.stat span{font-size:11.5px;color:var(--muted)}
+.progress{height:9px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:18px;position:relative}
+.progress i{
+  display:block;height:100%;width:0;border-radius:20px;position:relative;
+  background:linear-gradient(90deg,var(--accent-2),var(--accent));
+  transition:width .9s cubic-bezier(.22,.9,.3,1);
+}
+.progress i::after{
+  content:'';position:absolute;inset:0;border-radius:20px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  background-size:200% 100%;animation:shimmer 2.6s linear infinite;
+}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.hero-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.streak{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text);
+  background:var(--accent-soft);border:1px solid var(--line);
+  padding:4px 11px;border-radius:20px;margin-top:10px;
+}
+.streak b{color:var(--gold)}
+.today-panel{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin-bottom:20px}
+@media(max-width:720px){.today-panel{grid-template-columns:1fr}}
+.goal-card,.week-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:18px 20px;box-shadow:var(--shadow-sm);
+  animation:panelIn .45s cubic-bezier(.2,.8,.3,1) both;
+}
+.goal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.goal-head h3{margin:0;font-size:15px;display:flex;align-items:center;gap:7px}
+.goal-head h3 svg{width:18px;height:18px;color:var(--accent)}
+.goal-edit{
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;
+  padding:5px 11px;font-size:11.5px;color:var(--text);transition:transform .18s;
+}
+.goal-edit:hover{transform:translateY(-1px)}
+.goal-num{display:flex;align-items:baseline;gap:6px;margin:8px 0 4px}
+.goal-num b{font-size:30px;color:var(--accent);letter-spacing:-1px;line-height:1}
+.goal-num span{font-size:13px;color:var(--muted)}
+.goal-bar{height:10px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:8px}
+.goal-bar i{
+  display:block;height:100%;width:0;border-radius:20px;
+  background:linear-gradient(90deg,var(--gold),#e2bf6d);
+  transition:width .8s cubic-bezier(.22,.9,.3,1);
+}
+.goal-streak{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;
+  margin-top:12px;color:var(--text);background:var(--accent-soft);
+  padding:4px 11px;border-radius:20px;border:1px solid var(--line);
+}
+.goal-streak b{color:var(--gold)}
+.week-card h3{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:7px}
+.week-card h3 svg{width:18px;height:18px;color:var(--accent)}
+.week-chart{display:flex;align-items:flex-end;gap:7px;height:130px;padding-top:6px}
+.week-bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.week-bar-val{font-size:10px;font-weight:700;color:var(--accent);opacity:0;transition:opacity .3s}
+.week-bar:hover .week-bar-val{opacity:1}
+.week-bar-fill{
+  width:100%;border-radius:9px 9px 5px 5px;min-height:5px;
+  background:linear-gradient(180deg,var(--accent-2),var(--accent));
+  transition:height .7s cubic-bezier(.2,.8,.3,1);position:relative;
+}
+.week-bar-fill.today{background:linear-gradient(180deg,var(--gold),#b8860b)}
+.week-bar-fill.empty{background:var(--line)}
+.week-bar-label{font-size:10px;color:var(--muted);white-space:nowrap}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.tab{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--panel);border:1px solid var(--line);
+  padding:9px 15px;border-radius:13px;color:var(--muted);font-size:13px;
+  transition:all .22s cubic-bezier(.2,.8,.3,1);position:relative;overflow:hidden;
+}
+.tab svg{width:16px;height:16px;opacity:.85}
+.tab:hover{color:var(--text);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.tab.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;border-color:transparent;box-shadow:0 8px 20px -8px var(--accent);
+}
+.tab.active svg{opacity:1}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:18px;box-shadow:var(--shadow);
+  animation:panelIn .4s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.section-title h3{margin:0;font-size:17px;letter-spacing:-.2px}
+.muted{color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.field{
+  background:var(--panel-2);color:var(--text);border:1px solid var(--line);
+  border-radius:12px;padding:10px 13px;min-width:0;
+  transition:border-color .2s,box-shadow .2s;
+}
+.field:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search{flex:1;min-width:170px}
+.toolbar select{max-width:190px;cursor:pointer}
+.surah-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.surah{
+  position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);
+  padding:12px 13px;display:flex;align-items:center;gap:11px;min-width:0;
+  background:var(--panel-2);
+  transition:transform .2s cubic-bezier(.2,.8,.3,1),box-shadow .2s,border-color .2s,background .25s;
+}
+.surah.anim{animation:cardIn .38s cubic-bezier(.2,.8,.3,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.surah:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.surah.done{background:var(--accent-soft);border-color:transparent}
+.surah-main{flex:1;min-width:0}
+.surah-name{font-weight:700;font-size:14px;display:flex;align-items:center;gap:7px;cursor:pointer}
+.snum{
+  display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 5px;
+  border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  font-size:11px;font-weight:700;flex-shrink:0;
+}
+.surah.done .snum{background:var(--accent);color:#fff}
+.surah-meta{font-size:11px;color:var(--muted);margin-top:1px}
+.mini{height:4px;border-radius:10px;background:var(--line);margin-top:7px;overflow:hidden}
+.mini i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .5s cubic-bezier(.22,.9,.3,1)}
+.open{
+  background:var(--panel);color:var(--accent);border:1px solid var(--line);
+  border-radius:10px;padding:6px 11px;font-size:11.5px;font-weight:600;
+  transition:all .2s;flex-shrink:0;position:relative;overflow:hidden;
+}
+.open:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chk{position:relative;flex-shrink:0;width:26px;height:26px;cursor:pointer}
+.chk input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chk .box{
+  position:absolute;inset:0;border-radius:9px;border:2px solid var(--line);
+  background:var(--panel);display:grid;place-items:center;
+  transition:all .22s cubic-bezier(.2,.8,.3,1);
+}
+.chk .box svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset .3s .05s ease}
+.chk input:checked + .box{background:var(--accent);border-color:var(--accent);transform:scale(1.04)}
+.chk input:checked + .box svg{stroke-dashoffset:0}
+.chk input:focus-visible + .box{box-shadow:0 0 0 4px var(--accent-soft)}
+.chk:hover .box{border-color:var(--accent-2)}
+.burst{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2}
+.burst i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold);animation:burst .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes burst{from{transform:rotate(var(--a)) translateY(0) scale(1);opacity:1}to{transform:rotate(var(--a)) translateY(-46px) scale(0);opacity:0}}
+.review{
+  border:1px dashed color-mix(in srgb,var(--gold) 55%,var(--line));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 8%,transparent),transparent);
+  border-radius:var(--r-md);padding:13px 15px;margin-bottom:14px;
+  animation:panelIn .45s both;
+}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;margin-bottom:8px;flex-wrap:wrap}
+.review-head-title{display:flex;align-items:center;gap:8px}
+.review-head svg{width:17px;height:17px;color:var(--gold)}
+.quick-review-btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  border-radius:10px;padding:6px 13px;font-size:11.5px;font-weight:600;
+  display:inline-flex;align-items:center;gap:5px;transition:transform .18s,filter .18s;
+}
+.quick-review-btn svg{width:13px;height:13px}
+.quick-review-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.review-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:13px}
+.review-item + .review-item{border-top:1px solid var(--line)}
+.review-item button{background:var(--accent);color:#fff;border-radius:9px;padding:5px 12px;font-size:11.5px;transition:transform .18s,filter .18s}
+.review-item button:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.qr-surah{
+  text-align:center;padding:22px 10px;background:var(--panel-2);
+  border-radius:var(--r-md);border:1px solid var(--line);margin:14px 0;
+}
+.qr-name{font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-.3px;margin-bottom:4px}
+.qr-dots{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.qr-dots span{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .2s}
+.qr-dots span.on{background:var(--accent);width:22px;border-radius:20px}
+  .page-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.page{
+  border:1px solid var(--line);background:var(--panel-2);color:var(--text);
+  border-radius:10px;padding:9px 2px;font-size:12px;
+  transition:all .2s cubic-bezier(.2,.8,.3,1);position:relative;overflow:hidden;
+}
+.page:hover{transform:translateY(-2px);border-color:var(--accent-2);box-shadow:var(--shadow-sm)}
+.page.done{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent;box-shadow:0 6px 14px -8px var(--accent)}
+.page:active{transform:scale(.94)}
+.note-card{
+  border:1px solid var(--line);background:var(--panel-2);
+  padding:14px 15px;border-radius:var(--r-md);margin:9px 0;
+  transition:transform .2s,box-shadow .2s;animation:cardIn .35s cubic-bezier(.2,.8,.3,1) both;
+}
+.note-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.note-card b{display:block;font-size:14px}
+.note-card p{margin:6px 0 10px;font-size:13px;color:var(--text);opacity:.92}
+.note-date{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);background:var(--accent-soft);padding:2px 9px;border-radius:20px;margin-top:2px}
+.note-actions{display:flex;gap:7px;margin-top:10px}
+.note-actions button{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:5px 12px;font-size:11.5px;color:var(--muted);transition:all .18s}
+.note-actions button:hover{color:var(--text);border-color:var(--accent-2)}
+.empty{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:var(--muted);padding:34px 16px;font-size:13px}
+.empty svg{width:58px;height:58px;opacity:.45;color:var(--accent)}
+.backup{
+  margin-top:18px;padding:15px 18px;border:1px solid var(--line);
+  border-radius:var(--r-lg);background:var(--panel);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  box-shadow:var(--shadow-sm);
+}
+.backup-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  border-radius:11px;padding:9px 15px;font-size:12.5px;font-weight:600;
+  transition:transform .18s,box-shadow .2s,filter .2s;position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn svg{width:15px;height:15px}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
+.btn.ghost{background:var(--accent-soft);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 35%,transparent)}
+.btn.danger:hover{background:var(--danger);color:#fff}
+.modal-back{
+  position:fixed;inset:0;background:rgba(10,20,16,.55);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:grid;place-items:center;padding:16px;z-index:60;
+  animation:fadeIn .22s ease both;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  width:min(540px,100%);max-height:90vh;overflow:auto;
+  background:var(--panel);border-radius:22px;padding:22px;
+  box-shadow:var(--shadow-lg);border:1px solid var(--line);
+  animation:popIn .32s cubic-bezier(.2,.85,.3,1) both;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.93) translateY(14px)}to{opacity:1;transform:none}}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.modal h3{margin:0;font-size:18px}
+.x{
+  width:34px;height:34px;border-radius:11px;background:var(--accent-soft);
+  color:var(--text);display:grid;place-items:center;flex-shrink:0;font-size:15px;
+  transition:transform .18s,background .2s;
+}
+.x:hover{transform:rotate(90deg);background:var(--line)}
+.formrow{margin:15px 0}
+.formrow > label{display:block;font-size:12.5px;margin-bottom:6px;color:var(--muted);font-weight:600}
+.formrow input[type=text],.formrow input[type=number],.formrow textarea{
+  width:100%;background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+  border-radius:12px;padding:10px 12px;transition:border-color .2s,box-shadow .2s;
+}
+.formrow input:focus,.formrow textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.formrow textarea{min-height:104px;resize:vertical;line-height:1.8}
+.slider-row{display:flex;align-items:center;gap:12px}
+.slider-row input[type=range]{flex:1;accent-color:var(--accent);height:26px;cursor:pointer}
+.slider-row input[type=number]{width:86px;text-align:center;font-weight:700}
+.switch-row{
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+  background:var(--panel-2);border:1px solid var(--line);
+  border-radius:12px;padding:11px 14px;font-size:13px;margin:14px 0;
+  transition:border-color .2s;
+}
+.switch-row:hover{border-color:var(--accent-2)}
+.switch-row input{width:19px;height:19px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:80;pointer-events:none}
+.toast{
+  background:var(--text);color:var(--panel);padding:10px 20px;border-radius:13px;
+  font-size:12.5px;box-shadow:var(--shadow);animation:toastIn .35s cubic-bezier(.2,.85,.3,1) both;
+  max-width:90vw;text-align:center;
+}
+.toast.err{background:var(--danger);color:#fff}
+@keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:none}}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(2.4);opacity:0}}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 10px 30px}
+.creator{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;
+  padding:9px 20px;border-radius:30px;
+  background:linear-gradient(135deg,var(--accent-soft),var(--panel));
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  font-size:13px;color:var(--text);
+}
+.creator svg{width:18px;height:18px;color:var(--gold)}
+.creator b{color:var(--accent);font-size:14px}
+.footer-sub{font-size:10.5px;opacity:.85}
+@media(max-width:680px){
+  .surah-list{grid-template-columns:1fr}
+  .stats{gap:8px}.stat{padding:10px 11px}.stat b{font-size:19px}.stat span{font-size:10.5px}
+  .page-grid{grid-template-columns:repeat(6,1fr);gap:6px}
+  .brand h1{font-size:16.5px}.brand p{font-size:10.5px}
+  .logo{width:42px;height:42px;border-radius:14px}
+  .hero{padding:20px 18px}.hero h2{font-size:18px}
+  .ring-wrap,.ring{width:78px;height:78px}.ring-txt{font-size:14px}
+  .toolbar select{max-width:100%;flex:1}
+  .tab{padding:8px 12px;font-size:12px}
+  .modal{padding:18px;border-radius:18px}
+  .week-chart{height:110px;gap:5px}
+}
+@media(max-width:400px){.page-grid{grid-template-columns:repeat(5,1fr)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+  <header>
+  <div class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 1 4 18.5z"/>
+          <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5A2.5 2.5 0 0 0 20 18.5z"/>
+          <path d="M12 3v18"/>
+        </svg>
+      </div>
+      <div>
+        <h1>همراه حفظ قرآن</h1>
+        <p>قدم‌به‌قدم تا مرور و تثبیت محفوظات</p>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button class="pill-btn" id="installBtn" hidden>＋ نصب</button>
+      <button class="icon-btn" id="themeBtn" aria-label="تغییر حالت شب و روز">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <h2>مسیر حفظ تو 🌿</h2>
+          <p>محفوظات سوره‌ها، آیات و صفحاتت را یک‌جا و مرتب ثبت کن.</p>
+          <div class="streak">🔥 <b id="streakVal">۰</b> روز پیاپی همراهی</div>
+        </div>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7cb392"/>
+                <stop offset="100%" stop-color="#4f8468"/>
+              </linearGradient>
+            </defs>
+            <circle class="bg" cx="50" cy="50" r="42"/>
+            <circle class="fg" id="ringFg" cx="50" cy="50" r="42"/>
+          </svg>
+          <div class="ring-txt" id="ringText">۰٪</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="doneSurahs">۰</b><span>سوره کامل‌شده</span></div>
+        <div class="stat"><b id="donePages">۰</b><span>صفحه حفظ‌شده</span></div>
+        <div class="stat"><b id="totalVerses">۰</b><span>آیه ثبت‌شده</span></div>
+        <div class="stat"><b id="doneJuz">۰</b><span>جزء حفظ‌شده</span></div>
+      </div>
+      <div class="progress"><i id="overallBar"></i></div>
+      <div class="hero-foot">
+        <div class="muted" id="overallText">۰٪ از سوره‌ها کامل شده‌اند</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="today-panel">
+    <div class="goal-card">
+      <div class="goal-head">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
+          هدف روزانه
+        </h3>
+        <button class="goal-edit" id="goalEdit">تغییر هدف</button>
+      </div>
+      <div class="goal-num"><b id="todayVerses">۰</b><span>از <b id="goalTarget">۳</b> آیه</span></div>
+      <div class="goal-bar"><i id="goalBar"></i></div>
+      <div class="goal-streak">🔥 <b id="goalStreak">۰</b> روز رسیدن به هدف</div>
+    </div>
+    <div class="week-card">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="7" rx="1"/><rect x="12" y="7" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="5" rx="1"/></svg>
+        فعالیت هفته
+      </h3>
+      <div class="week-chart" id="weekChart"></div>
+    </div>
+  </section>
+
+  <nav>
+    <button class="tab active" data-tab="surahs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5A2.5 2.5 0 0 0 20 18.5z"/></svg>
+      سوره‌ها
+    </button>
+    <button class="tab" data-tab="juz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+      جزءهای قرآن
+    </button>
+    <button class="tab" data-tab="pages">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5V21a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z"/><path d="M14 2.5v5h5"/></svg>
+      صفحات قرآن
+    </button>
+    <button class="tab" data-tab="notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+      یادداشت‌ها
+    </button>
+  </nav>
+
+  <section id="surahs" class="panel">
+    <div class="section-title">
+      <h3>فهرست ۱۱۴ سوره</h3>
+      <span class="muted">برای جزئیات، «جزئیات» را بزن</span>
+    </div>
+
+    <div class="review hidden" id="reviewBox">
+      <div class="review-head">
+        <div class="review-head-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3"/><path d="M12 19v3"/><path d="M4.2 4.2l2.1 2.1"/><path d="M17.7 17.7l2.1 2.1"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M4.2 19.8l2.1-2.1"/><path d="M17.7 6.3l2.1-2.1"/></svg>
+          <span>پیشنهاد مرور امروز</span>
+        </div>
+        <button class="quick-review-btn" id="quickReviewBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+          مرور سریع
+        </button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" class="field search" placeholder="جست‌وجوی نام سوره..." aria-label="جست‌وجوی سوره">
+      <select id="filter" class="field" aria-label="فیلتر وضعیت">
+        <option value="all">همه سوره‌ها</option>
+        <option value="done">حفظ‌شده</option>
+        <option value="progress">در حال حفظ</option>
+        <option value="not">شروع‌نشده</option>
+      </select>
+      <select id="sort" class="field" aria-label="ترتیب نمایش">
+        <option value="quran">ترتیب قرآن</option>
+        <option value="small">از کوچک به بزرگ</option>
+        <option value="large">از بزرگ به کوچک</option>
+      </select>
+    </div>
+
+    <div class="surah-list" id="surahList"></div>
+  </section>
+
+  <section id="juz" class="panel hidden">
+    <div class="section-title">
+      <h3>۳۰ جزء قرآن</h3>
+      <span class="muted" id="juzCount">۰ از ۳۰ جزء حفظ شده</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn ghost" id="clearJuz">پاک‌کردن تیک جزءها</button>
+    </div>
+    <div class="surah-list" id="juzGrid"></div>
+  </section>
+
+  <section id="pages" class="panel hidden">
+    <div class="section-title">
+      <h3>صفحات قرآن</h3>
+      <span class="muted" id="pageCount">۰ از ۶۰۴ صفحه حفظ شده</span>
+    </div>
+    <div class="toolbar">
+      <select id="pageJuz" class="field" aria-label="پرش به جزء">
+        <option value="all">همه صفحات</option>
+      </select>
+      <button class="btn ghost" id="clearPages">پاک‌کردن تیک صفحات</button>
+    </div>
+    <div class="page-grid" id="pageGrid"></div>
+  </section>
+
+  <section id="notes" class="panel hidden">
+    <div class="section-title">
+      <h3>یادداشت‌ها و جزئیات حفظ</h3>
+      <button class="btn primary" id="addNote">＋ یادداشت جدید</button>
+    </div>
+    <p class="muted" style="margin-top:-6px">نکته‌های مرور، تاریخ حفظ، برنامه تکرار یا هر جزئیات دیگری را اینجا ثبت کن.</p>
+    <div id="notesList"></div>
+  </section>
+
+  <div class="backup">
+    <div class="muted">اطلاعات فقط روی همین دستگاه ذخیره می‌شود؛ هرچند وقت یک‌بار نسخه پشتیبان بگیر.</div>
+    <div class="backup-actions">
+      <button class="btn ghost" id="exportBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        دانلود پشتیبان
+      </button>
+      <button class="btn ghost" id="importBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>
+        بازیابی
+      </button>
+      <button class="btn danger" id="resetBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6"/></svg>
+        پاک‌کردن همه
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="creator">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 7v10l8 5 8-5V7z"/><path d="m8 12 3 3 5-6"/></svg>
+      ساخته شده توسط <b>سپهر گلستانه</b>
+    </div>
+    <div class="footer-sub">ساخته‌شده با ❤️ برای همراهی در مسیر حفظ قرآن</div>
+  </footer>
+</main>
+
+<input type="file" id="fileInput" accept="application/json,.json" hidden>
+<div id="modalRoot"></div>
+<div id="toasts"></div>
+  <script>
+const data=[
+["فاتحه",7],["بقره",286],["آل‌عمران",200],["نساء",176],["مائده",120],["انعام",165],["اعراف",206],["انفال",75],["توبه",129],["یونس",109],["هود",123],["یوسف",111],["رعد",43],["ابراهیم",52],["حجر",99],["نحل",128],["اسراء",111],["کهف",110],["مریم",98],["طه",135],["انبیاء",112],["حج",78],["مؤمنون",118],["نور",64],["فرقان",77],["شعراء",227],["نمل",93],["قصص",88],["عنکبوت",69],["روم",60],["لقمان",34],["سجده",30],["احزاب",73],["سبأ",54],["فاطر",45],["یس",83],["صافات",182],["ص",88],["زمر",75],["غافر",85],["فصلت",54],["شوری",53],["زخرف",89],["دخان",59],["جاثیه",37],["احقاف",35],["محمد",38],["فتح",29],["حجرات",18],["ق",45],["ذاریات",60],["طور",49],["نجم",62],["قمر",55],["الرحمن",78],["واقعه",96],["حدید",29],["مجادله",22],["حشر",24],["ممتحنه",13],["صف",14],["جمعه",11],["منافقون",11],["تغابن",18],["طلاق",12],["تحریم",12],["ملک",30],["قلم",52],["حاقه",52],["معارج",44],["نوح",28],["جن",28],["مزمل",20],["مدثر",56],["قیامت",40],["انسان",31],["مرسلات",50],["نبأ",40],["نازعات",46],["عبس",42],["تکویر",29],["انفطار",19],["مطففین",36],["انشقاق",25],["بروج",22],["طارق",17],["اعلی",19],["غاشیه",26],["فجر",30],["بلد",20],["شمس",15],["لیل",21],["ضحی",11],["شرح",8],["تین",8],["علق",19],["قدر",5],["بینه",8],["زلزال",8],["عادیات",11],["قارعه",11],["تکاثر",8],["عصر",3],["همزه",9],["فیل",5],["قریش",4],["ماعون",7],["کوثر",3],["کافرون",6],["نصر",3],["مسد",5],["اخلاص",4],["فلق",5],["ناس",6]
+];
+const TOTAL_VERSES = data.reduce((s,d)=>s+d[1],0);
+const TOTAL_PAGES = 604;
+const STORAGE_KEY = 'quran-hifz-v2';
+const RING_C = 2 * Math.PI * 42;
+const REVIEW_GAP = 7 * 24 * 60 * 60 * 1000;
+const WEEK_DAYS = ['ی','د','س','چ','پ','ج','ش'];
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const fa = n => new Intl.NumberFormat('fa-IR').format(n);
+const pad = n => String(n).padStart(2,'0');
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+function escapeHtml(s){
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+
+const defaults = () => ({
+  surahs:{}, pages:{}, juz:{}, notes:[],
+  dark:false, sort:'quran', streak:0, lastVisit:'',
+  dailyGoal: 3, dailyLog: {}, goalStreak: 0, goalLastDate: ''
+});
+let state = defaults();
+try{
+  const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('quran-hifz-v1');
+  if(raw){ state = Object.assign(defaults(), JSON.parse(raw)); }
+}catch(e){}
+
+function blank(){ return {complete:false, verse:0, notes:'', lastReview:0}; }
+function get(i){
+  const s = state.surahs[i];
+  return s ? Object.assign(blank(), s) : blank();
+}
+function save(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ toast('ذخیره‌سازی ممکن نشد؛ فضای دستگاه را بررسی کن.','err'); }
+  renderStats();
+}
+
+function toast(msg, type='ok'){
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type === 'err' ? 'err' : '');
+  el.textContent = msg;
+  $('#toasts').appendChild(el);
+  setTimeout(()=>{
+    el.style.transition = 'opacity .3s, transform .3s';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(12px)';
+    setTimeout(()=>el.remove(), 320);
+  }, 2400);
+}
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.btn, .tab, .open, .page, .icon-btn, .pill-btn, .x, .review-item button, .goal-edit, .quick-review-btn');
+  if(!b) return;
+  const rect = b.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const r = document.createElement('span');
+  r.className = 'ripple';
+  r.style.width = r.style.height = size + 'px';
+  r.style.left = (e.clientX - rect.left - size/2) + 'px';
+  r.style.top  = (e.clientY - rect.top  - size/2) + 'px';
+  b.appendChild(r);
+  setTimeout(()=>r.remove(), 620);
+}, {passive:true});
+
+const prevStat = {};
+function setStat(el, val){
+  if(!el) return;
+  const from = prevStat[el.id] ?? 0;
+  prevStat[el.id] = val;
+  if(from === val){ el.textContent = fa(val); return; }
+  const dur = 520, t0 = performance.now();
+  const step = t => {
+    const p = Math.min(1, (t - t0)/dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fa(Math.round(from + (val - from) * e));
+    if(p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function renderStats(){
+  const done   = data.filter((_,i)=> get(i).complete).length;
+  const pages  = Object.keys(state.pages||{}).filter(k=> state.pages[k]).length;
+  const juz    = Object.keys(state.juz||{}).filter(k=> state.juz[k]).length;
+  const verses = data.reduce((sum,[,count],i)=> sum + Math.min(count, Number(get(i).verse)||0), 0);
+  setStat($('#doneSurahs'), done);
+  setStat($('#donePages'), pages);
+  setStat($('#totalVerses'), verses);
+  setStat($('#doneJuz'), juz);
+  const p = done / 114;
+  const ring = $('#ringFg');
+  if(ring) ring.style.strokeDashoffset = RING_C * (1 - p);
+  $('#ringText').textContent = fa(Math.round(p*100)) + '٪';
+  $('#overallBar').style.width = (p*100) + '%';
+  $('#overallText').textContent =
+    `${fa(done)} سوره از ۱۱۴ · ${fa(verses)} آیه از ${fa(TOTAL_VERSES)} · ${fa(Math.round(p*100))}٪ پیشرفت`;
+  $('#juzCount').textContent  = `${fa(juz)} از ۳۰ جزء حفظ شده`;
+  $('#pageCount').textContent = `${fa(pages)} از ${fa(TOTAL_PAGES)} صفحه حفظ شده`;
+  $('#streakVal').textContent = fa(state.streak || 0);
+}
+
+function todayKey(){ return dayKey(new Date()); }
+function todayVerses(){ return state.dailyLog[todayKey()] || 0; }
+function logVerses(delta){
+  if(!delta || delta <= 0) return;
+  const key = todayKey();
+  state.dailyLog[key] = (state.dailyLog[key] || 0) + delta;
+  if(state.dailyLog[key] >= state.dailyGoal && state.goalLastDate !== key){
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    if(state.goalLastDate === dayKey(y)) state.goalStreak = (state.goalStreak||0) + 1;
+    else state.goalStreak = 1;
+    state.goalLastDate = key;
+    toast(`🎉 به هدف امروز رسیدی! ${fa(state.dailyLog[key])} آیه`);
+  }
+  save();
+  renderDailyGoal();
+  renderWeekChart();
+}
+function renderDailyGoal(){
+  const today = todayVerses();
+  const goal = Number(state.dailyGoal) || 3;
+  $('#todayVerses').textContent = fa(today);
+  $('#goalTarget').textContent = fa(goal);
+  const pct = clamp(today / goal * 100, 0, 100);
+  $('#goalBar').style.width = pct + '%';
+  $('#goalStreak').textContent = fa(state.goalStreak || 0);
+}
+function openGoalModal(){
+  const goal = Number(state.dailyGoal) || 3;
+  $('#modalRoot').innerHTML = `
+  <div class="modal-back" id="back">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>تنظیم هدف روزانه</h3>
+        <button class="x" id="gClose">✕</button>
+      </div>
+      <div class="formrow">
+        <label>تعداد آیه در روز</label>
+        <input type="number" id="gInput" min="1" max="100" value="${goal}">
+        <div class="muted" style="margin-top:6px">تعداد آیاتی که می‌خواهی هر روز حفظ کنی.</div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="gSave">ذخیره</button>
+        <button class="btn ghost" id="gCancel">انصراف</button>
+      </div>
+    </div>
+  </div>`;
+  $('#gClose').onclick = closeModal;
+  $('#gCancel').onclick = closeModal;
+  $('#back').onclick = e => { if(e.target.id === 'back') closeModal(); };
+  $('#gSave').onclick = () => {
+    const v = clamp(parseInt($('#gInput').value)||3, 1, 100);
+    state.dailyGoal = v;
+    save();
+    closeModal();
+    renderDailyGoal();
+    renderWeekChart();
+    toast('هدف روزانه به‌روز شد');
+  };
+  setTimeout(()=> $('#gInput')?.focus(), 120);
+}
+
+function renderWeekChart(){
+  const root = $('#weekChart');
+  root.innerHTML = '';
+  const days = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate() - i);
+    days.push({
+      key: dayKey(d),
+      label: WEEK_DAYS[d.getDay()],
+      val: state.dailyLog[dayKey(d)] || 0,
+      isToday: i === 0
+    });
+  }
+  const max = Math.max(...days.map(d=> d.val), 1);
+  days.forEach(d => {
+    const bar = document.createElement('div');
+    bar.className = 'week-bar';
+    const h = d.val === 0 ? 5 : Math.max(10, (d.val / max) * 100);
+    bar.innerHTML = `
+      <div class="week-bar-val">${fa(d.val)}</div>
+      <div class="week-bar-fill ${d.isToday?'today':''} ${d.val===0?'empty':''}" style="height:${h}%"></div>
+      <div class="week-bar-label">${d.label}</div>`;
+    root.appendChild(bar);
+  });
+}
+  function openQuickReview(){
+  const completed = data.map((_,i)=>i).filter(i => get(i).complete);
+  if(!completed.length){
+    toast('هنوز سوره‌ای کامل حفظ نکرده‌ای','err');
+    return;
+  }
+  const queue = completed.slice().sort((a,b)=> (get(a).lastReview||0) - (get(b).lastReview||0));
+  let idx = 0;
+  function render(){
+    const i = queue[idx];
+    const [name,count] = data[i];
+    const lr = get(i).lastReview ? new Date(get(i).lastReview).toLocaleDateString('fa-IR') : 'هرگز';
+    const dots = queue.map((_,k)=> `<span class="${k===idx?'on':''}"></span>`).join('');
+    $('#modalRoot').innerHTML = `
+    <div class="modal-back" id="back">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <div>
+            <h3>مرور سریع</h3>
+            <div class="muted">سوره ${fa(idx+1)} از ${fa(queue.length)}</div>
+          </div>
+          <button class="x" id="qrClose">✕</button>
+        </div>
+        <div class="qr-surah">
+          <div class="qr-name">${escapeHtml(name)}</div>
+          <div class="muted">${fa(count)} آیه · آخرین مرور: ${lr}</div>
+        </div>
+        <div class="qr-dots">${dots}</div>
+        <div class="actions">
+          <button class="btn primary" id="qrDone">✓ مرور کردم</button>
+          <button class="btn ghost" id="qrNext">بعدی ←</button>
+          <button class="btn ghost" id="qrClose2">بستن</button>
+        </div>
+      </div>
+    </div>`;
+    $('#qrClose').onclick = closeModal;
+    $('#qrClose2').onclick = closeModal;
+    $('#back').onclick = e => { if(e.target.id === 'back') closeModal(); };
+    $('#qrNext').onclick = () => {
+      idx = (idx + 1) % queue.length;
+      render();
+    };
+    $('#qrDone').onclick = () => {
+      const v = get(i);
+      v.lastReview = Date.now();
+      state.surahs[i] = v;
+      save();
+      renderReview();
+      if(idx < queue.length - 1){ idx++; render(); }
+      else { closeModal(); toast('مرور همه سوره‌های پیشنهادی تمام شد ✅'); }
+    };
+  }
+  render();
+}
+
+function updateStreak(){
+  const today = dayKey(new Date());
+  if(state.lastVisit === today) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  if(state.lastVisit === dayKey(y)) state.streak = (Number(state.streak)||0) + 1;
+  else state.streak = 1;
+  state.lastVisit = today;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+function metaText(i){
+  const [name,count] = data[i];
+  const s = get(i);
+  if(s.complete) return `${fa(count)} آیه · کامل حفظ شده ✓`;
+  if(Number(s.verse) > 0) return `${fa(count)} آیه · تا آیه ${fa(s.verse)}`;
+  return `${fa(count)} آیه · هنوز شروع نشده`;
+}
+function progressPct(i){
+  const [,count] = data[i];
+  const s = get(i);
+  if(s.complete) return 100;
+  return clamp(Math.round(((Number(s.verse)||0)/count)*100), 0, 100);
+}
+
+function buildSurahCard(i){
+  const [name] = data[i];
+  const s = get(i);
+  const el = document.createElement('div');
+  el.className = 'surah' + (s.complete ? ' done' : '');
+  el.dataset.i = i;
+  el.innerHTML = `
+    <label class="chk" title="حفظ کامل ${escapeHtml(name)}">
+      <input type="checkbox" class="check" ${s.complete?'checked':''} aria-label="حفظ کامل ${escapeHtml(name)}">
+      <span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+    </label>
+    <div class="surah-main">
+      <div class="surah-name"><span class="snum">${fa(i+1)}</span> ${escapeHtml(name)}</div>
+      <div class="surah-meta">${metaText(i)}</div>
+      <div class="mini"><i style="width:${progressPct(i)}%"></i></div>
+    </div>
+    <button class="open" type="button">جزئیات</button>`;
+  const input = el.querySelector('.check');
+  input.addEventListener('change', e => {
+    const v = get(i);
+    const oldVerse = Number(v.verse) || 0;
+    v.complete = e.target.checked;
+    if(v.complete){ v.verse = data[i][1]; v.lastReview = Date.now(); }
+    else if(Number(v.verse) >= data[i][1]){ v.verse = 0; }
+    state.surahs[i] = v;
+    save();
+    if(Number(v.verse) > oldVerse) logVerses(Number(v.verse) - oldVerse);
+    refreshSurahCard(el, i);
+    renderReview();
+    if(v.complete){ burst(el); toast(`«${name}» به لیست محفوظات اضافه شد 🌿`); }
+  });
+  el.querySelector('.open').addEventListener('click', ()=> openSurah(i));
+  el.querySelector('.surah-name').addEventListener('click', ()=> openSurah(i));
+  return el;
+}
+function refreshSurahCard(el, i){
+  const s = get(i);
+  el.classList.toggle('done', !!s.complete);
+  el.querySelector('.surah-meta').textContent = metaText(i);
+  el.querySelector('.mini i').style.width = progressPct(i) + '%';
+  const chk = el.querySelector('.check');
+  if(chk.checked !== !!s.complete) chk.checked = !!s.complete;
+}
+function burst(el){
+  const holder = document.createElement('div');
+  holder.className = 'burst';
+  for(let k=0;k<8;k++){
+    const p = document.createElement('i');
+    p.style.setProperty('--a', (k*45) + 'deg');
+    holder.appendChild(p);
+  }
+  el.appendChild(holder);
+  setTimeout(()=> holder.remove(), 760);
+}
+function renderSurahs(animate = true){
+  const q    = $('#search').value.trim().toLowerCase();
+  const f    = $('#filter').value;
+  const sort = $('#sort').value;
+  const root = $('#surahList');
+  root.innerHTML = '';
+  let items = data.map((_,i)=> i);
+  if(sort === 'small') items.sort((a,b)=> data[a][1] - data[b][1] || a - b);
+  if(sort === 'large') items.sort((a,b)=> data[b][1] - data[a][1] || a - b);
+  let shown = 0;
+  items.forEach(i => {
+    const s = get(i);
+    const status = s.complete ? 'done' : (Number(s.verse) > 0 ? 'progress' : 'not');
+    if(q && !data[i][0].toLowerCase().includes(q)) return;
+    if(f !== 'all' && f !== status) return;
+    const el = buildSurahCard(i);
+    if(animate){
+      el.style.animationDelay = Math.min(shown, 22) * 22 + 'ms';
+      el.classList.add('anim');
+    }
+    root.appendChild(el);
+    shown++;
+  });
+  if(!shown){
+    root.innerHTML = `
+      <div class="empty" style="grid-column:1/-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+        <div>موردی با این جست‌وجو یا فیلتر پیدا نشد.</div>
+      </div>`;
+  }
+}
+
+function renderReview(){
+  const box = $('#reviewBox');
+  const list = $('#reviewList');
+  const completed = data.map((_,i)=>i).filter(i => get(i).complete);
+  if(!completed.length){ box.classList.add('hidden'); return; }
+  const now = Date.now();
+  const due = completed
+    .filter(i => now - (get(i).lastReview || 0) > REVIEW_GAP)
+    .sort((a,b)=> (get(a).lastReview||0) - (get(b).lastReview||0))
+    .slice(0, 3);
+  box.classList.remove('hidden');
+  if(!due.length){
+    list.innerHTML = '<div class="muted">همه مرورها به‌روزند ✅ چیزی برای مرور امروز نیست.</div>';
+    return;
+  }
+  list.innerHTML = '';
+  due.forEach(i => {
+    const [name,count] = data[i];
+    const row = document.createElement('div');
+    row.className = 'review-item';
+    row.innerHTML = `<span>${escapeHtml(name)} <span class="muted">· ${fa(count)} آیه</span></span>
+                     <button type="button">✓ مرور شد</button>`;
+    row.querySelector('button').addEventListener('click', ()=>{
+      const v = get(i);
+      v.lastReview = Date.now();
+      state.surahs[i] = v;
+      save();
+      renderReview();
+      toast(`مرور «${name}» ثبت شد ✅`);
+    });
+    list.appendChild(row);
+  });
+}
+
+function closeModal(){
+  const root = $('#modalRoot');
+  const back = root.querySelector('.modal-back');
+  if(!back){ root.innerHTML = ''; return; }
+  back.style.animation = 'fadeIn .18s ease reverse both';
+  const m = back.querySelector('.modal');
+  if(m) m.style.animation = 'popIn .18s ease reverse both';
+  setTimeout(()=> root.innerHTML = '', 170);
+}
+
+function openSurah(i){
+  const [name,count] = data[i];
+  const s = get(i);
+  const v = clamp(Number(s.verse)||0, 0, count);
+  const lastReview = s.lastReview ? new Date(s.lastReview).toLocaleDateString('fa-IR') : '—';
+  $('#modalRoot').innerHTML = `
+  <div class="modal-back" id="back">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="جزئیات ${escapeHtml(name)}">
+      <div class="modal-head">
+        <div>
+          <h3>${escapeHtml(name)}</h3>
+          <div class="muted">سوره ${fa(i+1)} · ${fa(count)} آیه</div>
+        </div>
+        <button class="x" id="mClose" aria-label="بستن">✕</button>
+      </div>
+      <div class="formrow">
+        <label>تا کدام آیه حفظ شده‌ای؟</label>
+        <div class="slider-row">
+          <input type="range" id="vRange" min="0" max="${count}" value="${v}">
+          <input type="number" id="vNum" min="0" max="${count}" value="${v}">
+        </div>
+        <div class="muted" style="margin-top:7px">آیه <b id="vShow" style="color:var(--accent)">${fa(v)}</b> از ${fa(count)}</div>
+      </div>
+      <label class="switch-row">
+        <input type="checkbox" id="vComplete" ${s.complete?'checked':''}>
+        <span>این سوره را کامل حفظ کرده‌ام</span>
+      </label>
+      <div class="formrow">
+        <label>یادداشت این سوره</label>
+        <textarea id="vNotes" placeholder="تاریخ حفظ، نکات دشوار، برنامه مرور...">${escapeHtml(s.notes||'')}</textarea>
+      </div>
+      <div class="muted" style="margin-bottom:4px">آخرین مرور: <b>${lastReview}</b></div>
+      <div class="actions">
+        <button class="btn primary" id="vSave">ذخیره تغییرات</button>
+        <button class="btn ghost" id="vReview">✓ مرور شد</button>
+        <button class="btn ghost" id="vCancel">انصراف</button>
+      </div>
+    </div>
+  </div>`;
+  const range = $('#vRange'), num = $('#vNum'), show = $('#vShow'), complete = $('#vComplete');
+  const sync = val => {
+    const n = clamp(parseInt(val)||0, 0, count);
+    range.value = n; num.value = n; show.textContent = fa(n);
+  };
+  range.addEventListener('input', e => sync(e.target.value));
+  num.addEventListener('input', e => sync(e.target.value));
+  complete.addEventListener('change', e => {
+    if(e.target.checked){ range.value = count; num.value = count; show.textContent = fa(count); }
+  });
+  $('#mClose').addEventListener('click', closeModal);
+  $('#vCancel').addEventListener('click', closeModal);
+  $('#back').addEventListener('click', e => { if(e.target.id === 'back') closeModal(); });
+  $('#vReview').addEventListener('click', ()=>{
+    const item = get(i);
+    item.lastReview = Date.now();
+    state.surahs[i] = item;
+    save();
+    renderReview();
+    toast(`مرور «${name}» ثبت شد ✅`);
+  });
+  $('#vSave').addEventListener('click', ()=>{
+    const isComplete = complete.checked;
+    let verse = clamp(parseInt(num.value)||0, 0, count);
+    if(isComplete) verse = count;
+    const prev = get(i);
+    const oldVerse = Number(prev.verse) || 0;
+    const wasComplete = prev.complete;
+    state.surahs[i] = {
+      verse,
+      complete: isComplete,
+      notes: $('#vNotes').value,
+      lastReview: isComplete && !wasComplete ? Date.now() : (prev.lastReview || 0)
+    };
+    save();
+    if(verse > oldVerse) logVerses(verse - oldVerse);
+    closeModal();
+    const card = $(`#surahList .surah[data-i="${i}"]`);
+    if(card){
+      refreshSurahCard(card, i);
+      if(isComplete && !wasComplete) burst(card);
+    }
+    renderReview();
+    toast('تغییرات ذخیره شد');
+  });
+}
+  function renderJuz(){
+  const root = $('#juzGrid');
+  root.innerHTML = '';
+  for(let j=1;j<=30;j++){
+    const done = !!(state.juz && state.juz[j]);
+    const el = document.createElement('div');
+    el.className = 'surah' + (done ? ' done' : '');
+    el.innerHTML = `
+      <label class="chk" title="جزء ${fa(j)}">
+        <input type="checkbox" ${done?'checked':''} aria-label="جزء ${fa(j)}">
+        <span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+      </label>
+      <div class="surah-main">
+        <div class="surah-name"><span class="snum">${fa(j)}</span> جزء ${fa(j)}</div>
+        <div class="surah-meta">${done ? 'حفظ‌شده ✓' : 'علامت‌گذاری نشده'}</div>
+      </div>`;
+    el.querySelector('input').addEventListener('change', e => {
+      state.juz = state.juz || {};
+      if(e.target.checked){
+        state.juz[j] = true;
+        el.classList.add('done');
+        el.querySelector('.surah-meta').textContent = 'حفظ‌شده ✓';
+        burst(el);
+      } else {
+        delete state.juz[j];
+        el.classList.remove('done');
+        el.querySelector('.surah-meta').textContent = 'علامت‌گذاری نشده';
+      }
+      save();
+    });
+    root.appendChild(el);
+  }
+}
+
+function renderPages(){
+  const root = $('#pageGrid');
+  const sel = $('#pageJuz').value;
+  root.innerHTML = '';
+  let from = 1, to = TOTAL_PAGES;
+  if(sel !== 'all'){
+    const j = Number(sel);
+    from = (j-1)*20 + 1;
+    to = Math.min(TOTAL_PAGES, j*20);
+  }
+  const frag = document.createDocumentFragment();
+  for(let p=from;p<=to;p++){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'page' + (state.pages[p] ? ' done' : '');
+    b.textContent = fa(p);
+    b.title = `صفحه ${p}`;
+    b.addEventListener('click', ()=>{
+      if(state.pages[p]){ delete state.pages[p]; b.classList.remove('done'); }
+      else { state.pages[p] = true; b.classList.add('done'); }
+      save();
+    });
+    frag.appendChild(b);
+  }
+  root.appendChild(frag);
+}
+
+function renderNotes(){
+  const root = $('#notesList');
+  root.innerHTML = '';
+  if(!state.notes || !state.notes.length){
+    root.innerHTML = `
+      <div class="empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>
+        </svg>
+        <div>هنوز یادداشتی ثبت نکرده‌ای.</div>
+      </div>`;
+    return;
+  }
+  state.notes.forEach((n,i)=>{
+    const d = document.createElement('div');
+    d.className = 'note-card';
+    d.style.animationDelay = Math.min(i,12)*40 + 'ms';
+    d.innerHTML = `
+      <b>${escapeHtml(n.title || 'یادداشت بدون عنوان')}</b>
+      ${n.date ? `<span class="note-date">📅 ${escapeHtml(n.date)}</span>` : ''}
+      <p>${escapeHtml(n.body || '').replace(/\n/g,'<br>')}</p>
+      <div class="note-actions">
+        <button type="button" data-edit="${i}">ویرایش</button>
+        <button type="button" data-del="${i}">حذف</button>
+      </div>`;
+    d.querySelector('[data-edit]').addEventListener('click', ()=> noteModal(i));
+    d.querySelector('[data-del]').addEventListener('click', ()=>{
+      if(confirm('این یادداشت حذف شود؟')){
+        state.notes.splice(i,1);
+        save();
+        renderNotes();
+        toast('یادداشت حذف شد');
+      }
+    });
+    root.appendChild(d);
+  });
+}
+
+function noteModal(idx = -1){
+  const n = idx >= 0
+    ? state.notes[idx]
+    : {title:'', body:'', date: new Date().toLocaleDateString('fa-IR')};
+  $('#modalRoot').innerHTML = `
+  <div class="modal-back" id="back">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>${idx >= 0 ? 'ویرایش یادداشت' : 'یادداشت جدید'}</h3>
+        <button class="x" id="nClose" aria-label="بستن">✕</button>
+      </div>
+      <div class="formrow">
+        <label>عنوان</label>
+        <input type="text" id="nTitle" value="${escapeHtml(n.title||'')}" placeholder="مثلاً مرور جزء سی">
+      </div>
+      <div class="formrow">
+        <label>تاریخ</label>
+        <input type="text" id="nDate" value="${escapeHtml(n.date||'')}" placeholder="۱۴۰۳/۰۵/۱۲">
+      </div>
+      <div class="formrow">
+        <label>جزئیات</label>
+        <textarea id="nBody" placeholder="یادداشتت را بنویس...">${escapeHtml(n.body||'')}</textarea>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="nSave">ذخیره</button>
+        <button class="btn ghost" id="nCancel">انصراف</button>
+      </div>
+    </div>
+  </div>`;
+  $('#nClose').addEventListener('click', closeModal);
+  $('#nCancel').addEventListener('click', closeModal);
+  $('#back').addEventListener('click', e => { if(e.target.id === 'back') closeModal(); });
+  $('#nSave').addEventListener('click', ()=>{
+    const item = {
+      title: $('#nTitle').value.trim(),
+      date: $('#nDate').value.trim(),
+      body: $('#nBody').value
+    };
+    if(!item.title && !item.body.trim()){
+      toast('عنوان یا متن یادداشت را وارد کن','err');
+      return;
+    }
+    if(idx >= 0) state.notes[idx] = item;
+    else state.notes.unshift(item);
+    save();
+    closeModal();
+    renderNotes();
+    toast('یادداشت ذخیره شد');
+  });
+  setTimeout(()=> $('#nTitle')?.focus(), 120);
+}
+
+function exportData(){
+  try{
+    const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const d = new Date();
+    a.href = url;
+    a.download = `quran-hifz-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=> URL.revokeObjectURL(url), 1500);
+    toast('نسخه پشتیبان دانلود شد 📥');
+  }catch(e){ toast('ساخت فایل پشتیبان ممکن نشد','err'); }
+}
+function importData(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const obj = JSON.parse(reader.result);
+      if(!obj || typeof obj !== 'object') throw new Error('bad');
+      if(!confirm('اطلاعات فعلی با محتوای این فایل جایگزین شود؟')) return;
+      state = Object.assign(defaults(), obj);
+      save();
+      applyTheme();
+      $('#sort').value = state.sort || 'quran';
+      renderAll();
+      toast('بازیابی با موفقیت انجام شد ✅');
+    }catch(e){ toast('فایل پشتیبان معتبر نیست','err'); }
+  };
+  reader.onerror = () => toast('خواندن فایل ممکن نشد','err');
+  reader.readAsText(file);
+}
+function resetAll(){
+  if(!confirm('همه اطلاعات حفظ، صفحات، جزءها و یادداشت‌ها پاک شود؟ این کار برگشت‌پذیر نیست.')) return;
+  if(!confirm('مطمئنی؟ یک نسخه پشتیبان گرفته‌ای؟')) return;
+  const dark = state.dark;
+  state = defaults();
+  state.dark = dark;
+  save();
+  renderAll();
+  toast('همه اطلاعات پاک شد');
+}
+
+const moonPath = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+const sunPath  = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/>';
+function applyTheme(){
+  document.body.classList.toggle('dark', !!state.dark);
+  document.documentElement.style.colorScheme = state.dark ? 'dark' : 'light';
+  const icon = $('#themeIcon');
+  if(icon) icon.innerHTML = state.dark ? sunPath : moonPath;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', state.dark ? '#131c18' : '#f2f6f2');
+}
+
+function initTabs(){
+  $$('.tab').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      $$('.tab').forEach(x => x.classList.toggle('active', x === btn));
+      ['surahs','juz','pages','notes'].forEach(id=>{
+        document.getElementById(id).classList.toggle('hidden', id !== btn.dataset.tab);
+      });
+    });
+  });
+}
+
+function renderAll(){
+  renderStats();
+  renderDailyGoal();
+  renderWeekChart();
+  renderSurahs();
+  renderReview();
+  renderJuz();
+  renderPages();
+  renderNotes();
+}
+
+function init(){
+  const pj = $('#pageJuz');
+  for(let j=1;j<=30;j++){
+    const o = document.createElement('option');
+    o.value = j;
+    o.textContent = `جزء ${fa(j)}`;
+    pj.appendChild(o);
+  }
+  applyTheme();
+  updateStreak();
+  $('#sort').value = state.sort || 'quran';
+  $('#themeBtn').addEventListener('click', ()=>{ state.dark = !state.dark; applyTheme(); save(); });
+  $('#search').addEventListener('input', ()=> renderSurahs(false));
+  $('#filter').addEventListener('change', ()=> renderSurahs());
+  $('#sort').addEventListener('change', e => { state.sort = e.target.value; save(); renderSurahs(); });
+  $('#pageJuz').addEventListener('change', renderPages);
+  $('#goalEdit').addEventListener('click', openGoalModal);
+  $('#quickReviewBtn').addEventListener('click', openQuickReview);
+  $('#addNote').addEventListener('click', ()=> noteModal());
+  $('#clearJuz').addEventListener('click', ()=>{
+    if(confirm('تیک همه جزءها پاک شود؟')){ state.juz = {}; save(); renderJuz(); toast('تیک جزءها پاک شد'); }
+  });
+  $('#clearPages').addEventListener('click', ()=>{
+    if(confirm('تیک همه صفحات پاک شود؟')){ state.pages = {}; save(); renderPages(); toast('تیک صفحات پاک شد'); }
+  });
+  $('#exportBtn').addEventListener('click', exportData);
+  $('#importBtn').addEventListener('click', ()=> $('#fileInput').click());
+  $('#fileInput').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if(f) importData(f);
+    e.target.value = '';
+  });
+  $('#resetBtn').addEventListener('click', resetAll);
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') closeModal();
+    if(e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){
+      const s = $('#search');
+      if(s && !$('#surahs').classList.contains('hidden')){ e.preventDefault(); s.focus(); }
+    }
+  });
+  initTabs();
+  renderAll();
+
+  let deferredInstallPrompt = null;
+  const installBtn = $('#installBtn');
+  // نمایش دکمه نصب اگر امکان نصب وجود داشته باشد
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installBtn.hidden = false;
+  });
+  installBtn.addEventListener('click', async ()=>{
+    if(deferredInstallPrompt){
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installBtn.hidden = true;
+      if(choice && choice.outcome === 'accepted') toast('برنامه با موفقیت نصب شد ✅');
+      return;
+    }
+    // راهنمایی برای نصب دستی (وقتی beforeinstallprompt نیامده)
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    if(isIOS){
+      toast('در سافاری: دکمه Share → Add to Home Screen را بزن');
+    } else if(location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1'){
+      toast('از منوی مرورگر گزینه Install یا «نصب برنامه» را انتخاب کن');
+    } else {
+      toast('برای نصب باید سایت را روی HTTPS یا localhost باز کنی','err');
+    }
+  });
+  // روی iOS و برخی مرورگرها دکمه را نشان بده تا راهنما دیده شود
+  if(/iPad|iPhone|iPod/.test(navigator.userAgent) || (window.matchMedia && window.matchMedia('(display-mode: browser)').matches)){
+    setTimeout(()=>{ if(!deferredInstallPrompt) installBtn.hidden = false; }, 1500);
+  }
+  window.addEventListener('appinstalled', ()=>{
+    installBtn.hidden = true;
+    toast('برنامه روی دستگاه نصب شد 🌿');
+  });
+  // ثبت Service Worker برای کار آفلاین و نصب
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', ()=>{
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('SW registered', reg.scope))
+        .catch(err => console.warn('SW registration failed', err));
+    });
+  }
+}
+
+init();
+</script>
+</body>
+</html>
